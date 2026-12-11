@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "屏幕时间 · 网页停留记录",
+  "version": "1.0.1",
+  "description": "每 5 秒采样一次前台网页，将站点上报到你配置的屏幕时间服务。",
+  "permissions": ["alarms", "tabs", "storage", "idle"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "incognito": "not_allowed",
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "action": { "default_title": "屏幕时间设置" }
+}

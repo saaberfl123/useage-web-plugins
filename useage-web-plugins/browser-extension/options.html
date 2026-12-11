@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>网页停留记录 · 扩展设置</title>
+  <link rel="stylesheet" href="options.css">
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <main>
+    <h1>网页停留记录</h1>
+    <p class="intro">启用后，每 5 秒将当前前台网页的站点、采样时间和设备编号上传到所选服务。</p>
+    <section aria-labelledby="connection">
+      <h2 id="connection">连接服务</h2>
+      <form id="connect-form">
+        <label for="origin">服务地址</label>
+        <input id="origin" type="url" value="http://localhost:8888" required spellcheck="false" autocomplete="off">
+        <label for="token">访问令牌（X-Token）</label>
+        <input id="token" type="password" required autocomplete="off">
+        <button id="connect" type="submit">连接并获取设备</button>
+      </form>
+      <form id="device-form" hidden>
+        <label for="device">当前浏览器对应的设备</label>
+        <select id="device" required></select>
+        <button id="save" type="submit">保存并启用</button>
+      </form>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section aria-labelledby="reporting">
+      <h2 id="reporting">上报状态</h2>
+      <p id="state" role="status"></p>
+      <p id="result" class="detail" role="status"></p>
+      <button id="stop" type="button" class="secondary" hidden>停止上报并清除配置</button>
+    </section>
+  </main>
+</body>
+</html>
