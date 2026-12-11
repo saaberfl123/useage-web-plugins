@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>屏幕时间</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 左侧导航 ============ -->
+  <header class="sidebar">
+    <div class="brand"><span class="logo" aria-hidden="true">◴</span>屏幕时间</div>
+    <nav aria-label="页面导航">
+    <button class="nav active" data-tab="today"><span class="ico">▤</span>今天</button>
+    <button class="nav" data-tab="history"><span class="ico">◷</span>历史</button>
+    <button class="nav" data-tab="data"><span class="ico">◫</span>数据</button>
+    </nav>
+    <div class="credentials">
+      <input id="tokenInput" type="password" aria-label="访问令牌" autocomplete="off" placeholder="X-Token" title="粘贴 st_user.token">
+    <button class="mini" id="saveToken">保存</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="topbar">
+      <div class="page-heading"><h1 id="pageTitle">今天</h1>
+      <span class="status" id="status" role="status"></span></div>
+      <div class="spacer"></div>
+
+      <div class="devices" id="deviceTabs">
+        <button data-device="" class="active">全部设备</button>
+      </div>
+
+      <div class="dategroup hidden" id="dateGroup">
+        <button id="prevDay" aria-label="前一天">‹</button>
+        <input type="date" id="dateInput" aria-label="历史日期">
+        <button id="nextDay" aria-label="后一天">›</button>
+      </div>
+    </div>
+
+    <!-- ============ 今天 ============ -->
+    <section id="view-today">
+      <div class="grid3">
+        <div class="card stat">
+          <div class="label">今日总时长</div>
+          <div class="value" id="tTotal">—</div>
+          <div class="sub" id="tDate">—</div>
+        </div>
+        <div class="card stat">
+          <div class="label">站点数</div>
+          <div class="value" id="tSites">—</div>
+          <div class="sub">去重域名</div>
+        </div>
+        <div class="card stat">
+          <div class="label">最长停留</div>
+          <div class="value" id="tTopHost">—</div>
+          <div class="sub" id="tTopTime">—</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>站点分布</h2>
+          <div id="donutChart" class="chart" style="height:260px"></div>
+        </div>
+        <div class="card">
+          <h2>站点排行 <span class="sub">按总时长</span></h2>
+          <div class="rank" id="rankList"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>今日活动 <span class="sub">单位：分钟</span></h2>
+        <div id="todayHourChart" class="chart" style="height:240px"></div>
+      </div>
+    </section>
+
+    <!-- ============ 历史 ============ -->
+    <section id="view-history" class="hidden">
+      <div class="card">
+        <h2>时间轴 <span class="sub">每小时活动时长</span></h2>
+        <div id="historyHourChart" class="chart" style="height:220px"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>当日摘要</h2>
+          <div class="summary-row">
+            <div class="summary-item">
+              <div class="k">活跃时长</div>
+              <div class="v" id="hActive">—</div>
+            </div>
+            <div class="summary-item">
+              <div class="k">活跃跨度</div>
+              <div class="v" id="hSpan">—</div>
+            </div>
+            <div class="summary-item">
+              <div class="k">高峰时段</div>
+              <div class="v" id="hPeak">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>当日分布</h2>
+          <div class="rank" id="historyRank"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 数据 ============ -->
+    <section id="view-data" class="hidden">
+      <div class="card">
+        <h2>
+          活动趋势
+          <span class="sub" id="trendSummary"></span>
+          <span class="spacer"></span>
+          <select id="trendDays" aria-label="趋势时间范围">
+            <option value="7" selected>近 7 天</option>
+            <option value="30">近 30 天</option>
+          </select>
+        </h2>
+        <div id="lineChart" class="chart" style="height:280px"></div>
+      </div>
+
+      <div class="card">
+        <h2>活动热力图 <span class="sub">近一年，颜色越亮时长越长，悬停看具体日期</span></h2>
+        <div class="heat-wrap">
+          <div class="heat-row">
+            <div class="heat-weekday">
+              <span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span>
+            </div>
+            <div class="heat" id="heatmap"></div>
+          </div>
+        </div>
+        <div class="heat-legend">
+          <span>少</span>
+          <span class="heat-cell" style="background:#26292f"></span>
+          <span class="heat-cell" style="background:#2c4a7a"></span>
+          <span class="heat-cell" style="background:#3c6cb5"></span>
+          <span class="heat-cell" style="background:#4c8dff"></span>
+          <span class="heat-cell" style="background:#8ab6ff"></span>
+          <span>多</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="tip"></div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
